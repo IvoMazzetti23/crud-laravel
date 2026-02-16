@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // add 5 char rule in form request
-            $table->string('contact', 9)->unique();
-            $table->string('email')->unique();
+            $table->string('name')->index(); // add 5 char rule in form request
+            $table->string('contact', 9)->unique()->index();
+            $table->string('email')->unique()->index();
             $table->softDeletes();
             $table->timestamps();
         });
